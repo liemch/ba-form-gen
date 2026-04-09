@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FTI-CM — URD Feature Spec</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <div class="logo">
+      <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+        <rect width="28" height="28" rx="7" fill="#0f0f23"/>
+        <rect x="7" y="7" width="6" height="6" rx="1.5" fill="#e8f4fd"/>
+        <rect x="15" y="7" width="6" height="6" rx="1.5" fill="#e8f4fd" opacity=".4"/>
+        <rect x="7" y="15" width="6" height="6" rx="1.5" fill="#e8f4fd" opacity=".4"/>
+        <rect x="15" y="15" width="6" height="6" rx="1.5" fill="#e8f4fd"/>
+      </svg>
+      <span class="logo-text">URD Feature Spec</span>
+    </div>
+    <span class="version-badge">FTI-CM v3.0</span>
+  </div>
+</header>
+
+<main class="main">
+  <div class="container">
+
+    <div class="progress-wrap">
+      <div class="progress-track"><div class="progress-fill" id="prog"></div></div>
+      <div class="step-indicator" id="step-indicator"></div>
+    </div>
+
+    <!-- ═══ STEP 0: Project Setup ═══ -->
+    <div class="step active" id="s0">
+      <div class="step-head">
+        <div class="eyebrow">Thiết lập</div>
+        <h1>Thông tin dự án</h1>
+        <p class="sub">Điền một lần — dùng lại cho toàn bộ ticket trong dự án.</p>
+      </div>
+
+      <div class="tab-bar">
+        <button class="tab active" onclick="switchTab('ba')">Dành cho BA</button>
+        <button class="tab" onclick="switchTab('tech')">Dành cho Tech Lead</button>
+      </div>
+
+      <div class="tab-pane active" id="tab-ba">
+        <div class="field-group">
+          <label>Tên dự án</label>
+          <input type="text" id="proj-name" placeholder="VD: FTI-CM V3.0 — Hệ thống quản lý khách hàng">
+        </div>
+        <div class="field-row">
+          <div class="field-group">
+            <label>Prefix ticket</label>
+            <div class="hint">Tech Lead cung cấp</div>
+            <input type="text" id="proj-prefix" placeholder="FTICM">
+          </div>
+          <div class="field-group">
+            <label>API base path</label>
+            <div class="hint">Tech Lead cung cấp</div>
+            <input type="text" id="proj-api" placeholder="/api/cm">
+          </div>
+        </div>
+        <div class="field-group">
+          <label>Các role trong dự án</label>
+          <div class="hint">Nhập theo tên role hệ thống, cách nhau bằng dấu phẩy</div>
+          <input type="text" id="proj-roles" placeholder="FTI-SAL SALESMAN, FTI-SAL SALE MANAGER, FTI-DEM STAFF, FTI-CSM STAFF, FTICM.ADMIN">
+        </div>
+        <div class="field-group">
+          <label>Module / nhóm chức năng</label>
+          <div class="hint">Nhóm lớn chứa tính năng này</div>
+          <input type="text" id="proj-module" placeholder="VD: Quản lý khách hàng, Danh sách yêu cầu, Quản lý hợp đồng">
+        </div>
+      </div>
+
+      <div class="tab-pane" id="tab-tech">
+        <div class="tl-notice">
+          Phần này dành cho Tech Lead điền <strong>một lần</strong>. Thông tin được nhúng vào mọi file URD sinh ra và tạo file <code>CLAUDE.md</code> cho repo.
+        </div>
+
+        <div class="tl-section">Architecture</div>
+        <div class="field-group">
+          <label>Tech stack</label>
+          <input type="text" id="tl-stack" placeholder="VD: .NET 8, Oracle 19c, Angular 17, Redis">
+        </div>
+        <div class="field-row">
+          <div class="field-group">
+            <label>Pattern kiến trúc</label>
+            <input type="text" id="tl-arch" placeholder="VD: Clean Architecture, CQRS">
+          </div>
+          <div class="field-group">
+            <label>ORM / Data access</label>
+            <input type="text" id="tl-orm" placeholder="VD: Dapper, EF Core">
+          </div>
+        </div>
+        <div class="field-group">
+          <label>Namespace gốc</label>
+          <input type="text" id="tl-ns" placeholder="VD: Ftms.CM">
+        </div>
+
+        <div class="tl-section">Naming convention</div>
+        <div class="field-row">
+          <div class="field-group">
+            <label>Controller</label>
+            <input type="text" id="tl-ctrl" placeholder="VD: ContractController">
+          </div>
+          <div class="field-group">
+            <label>Service</label>
+            <input type="text" id="tl-svc" placeholder="VD: IContractService / ContractService">
+          </div>
+        </div>
+        <div class="field-row">
+          <div class="field-group">
+            <label>Request DTO</label>
+            <input type="text" id="tl-req-dto" placeholder="VD: GetContractListRequest">
+          </div>
+          <div class="field-group">
+            <label>Response DTO</label>
+            <input type="text" id="tl-res-dto" placeholder="VD: ContractListItemDto">
+          </div>
+        </div>
+        <div class="field-row">
+          <div class="field-group">
+            <label>Table prefix / schema</label>
+            <input type="text" id="tl-table" placeholder="VD: CM_ hoặc schema FTCM">
+          </div>
+          <div class="field-group">
+            <label>Column naming</label>
+            <input type="text" id="tl-col" placeholder="VD: UPPER_SNAKE_CASE">
+          </div>
+        </div>
+
+        <div class="tl-section">Auth & Permission</div>
+        <div class="field-row">
+          <div class="field-group">
+            <label>Attribute</label>
+            <input type="text" id="tl-auth-attr" placeholder="VD: FtmsAuthorize">
+          </div>
+          <div class="field-group">
+            <label>Permission format</label>
+            <input type="text" id="tl-auth-fmt" placeholder='VD: (VIEW, "FTICM.001")'>
+          </div>
+        </div>
+        <div class="field-group">
+          <label>Permission prefix</label>
+          <input type="text" id="tl-perm-prefix" placeholder="VD: FTICM">
+        </div>
+
+        <div class="tl-section">Response format</div>
+        <div class="field-group">
+          <label>Response wrapper mẫu (JSON)</label>
+          <textarea id="tl-response" rows="5" placeholder='VD:
+{
+  "data": { "items": [], "totalCount": 0 },
+  "statusCode": 200,
+  "message": "Success"
+}'></textarea>
+        </div>
+
+        <div class="tl-section">Error codes</div>
+        <div class="dyn-list" id="err-list">
+          <div class="dyn-row err-row">
+            <input type="text" placeholder="Code — VD: CM_001" style="max-width:160px">
+            <input type="text" placeholder="Ý nghĩa — VD: Không tìm thấy khách hàng">
+            <button class="del-btn" onclick="delRow(this)">×</button>
+          </div>
+          <div class="dyn-row err-row">
+            <input type="text" placeholder="Code — VD: CM_002" style="max-width:160px">
+            <input type="text" placeholder="Ý nghĩa — VD: Không có quyền truy cập">
+            <button class="del-btn" onclick="delRow(this)">×</button>
+          </div>
+        </div>
+        <button class="add-link" onclick="addErrRow()">+ Thêm error code</button>
+
+        <div class="tl-section">Convention đặc biệt</div>
+        <div class="field-group">
+          <label>Lưu ý cho Claude Code</label>
+          <textarea id="tl-notes" rows="3" placeholder="VD: Tất cả API phải log audit. Không dùng AutoMapper. Stored procedure đặt tên SP_CM_XXX..."></textarea>
+        </div>
+
+        <div style="margin-top:1.25rem">
+          <button class="btn-outline" onclick="downloadClaudeMD()">
+            <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M8 2v8M5 7l3 3 3-3M2 12h12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Tải CLAUDE.md cho repo
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ STEP 1: Thông tin tính năng ═══ -->
+    <div class="step" id="s1">
+      <div class="step-head">
+        <div class="eyebrow">Bước 1 / 6 — Thông tin tính năng</div>
+        <h1>Tính năng này là gì?</h1>
+        <p class="sub">Tương ứng với phần <strong>Description block</strong> trong URD.</p>
+      </div>
+      <div class="proj-ctx" id="ctx1"></div>
+
+      <div class="urd-block">
+        <div class="urd-block-label">Description block</div>
+        <div class="field-row">
+          <div class="field-group flex2">
+            <label>Tên tính năng (ID chức năng)</label>
+            <input type="text" id="feat-name" placeholder="VD: Danh sách khách hàng">
+          </div>
+          <div class="field-group flex1">
+            <label>Mã ticket</label>
+            <div class="hint">Prefix tự gán</div>
+            <input type="text" id="ticket-num" placeholder="123">
+          </div>
+        </div>
+        <div class="field-group">
+          <label>Description — mô tả ngắn chức năng</label>
+          <div class="hint">VD: "Chức năng cho phép người dùng xem và xuất danh sách khách hàng theo phân quyền"</div>
+          <textarea id="description" rows="2" placeholder="Chức năng cho phép người dùng..."></textarea>
+        </div>
+        <div class="field-group">
+          <label>Actor — ai sử dụng?</label>
+          <div class="hint">VD: "Người dùng hệ thống được phân quyền theo ma trận quyền"</div>
+          <input type="text" id="actor" placeholder="Người dùng hệ thống được phân quyền theo ma trận quyền">
+        </div>
+        <div class="field-group">
+          <label>Trigger — điều gì kích hoạt màn hình?</label>
+          <div class="hint">Path điều hướng tới tính năng</div>
+          <input type="text" id="trigger" placeholder="VD: Quản lý khách hàng >> Danh sách khách hàng">
+        </div>
+        <div class="field-row">
+          <div class="field-group">
+            <label>Pre-Conditions</label>
+            <div class="hint">Điều kiện để vào được màn hình</div>
+            <input type="text" id="pre-cond" placeholder="Người dùng được phân quyền truy cập vào hệ thống">
+          </div>
+          <div class="field-group">
+            <label>Post-Conditions</label>
+            <div class="hint">Kết quả sau khi thực hiện</div>
+            <input type="text" id="post-cond" placeholder="Hiển thị danh sách kết quả">
+          </div>
+        </div>
+      </div>
+
+      <div class="field-row" style="margin-top:1rem">
+        <div class="field-group">
+          <label>BA phụ trách</label>
+          <input type="text" id="ba-name" placeholder="Tên của bạn">
+        </div>
+        <div class="field-group">
+          <label>Ngày yêu cầu</label>
+          <input type="date" id="req-date">
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ STEP 2: Workflow & Các bước thực hiện ═══ -->
+    <div class="step" id="s2">
+      <div class="step-head">
+        <div class="eyebrow">Bước 2 / 6 — Luồng nghiệp vụ</div>
+        <h1>Workflow & Các bước thực hiện</h1>
+        <p class="sub">Tương ứng section <strong>a) Workflow</strong> và <strong>b) Các bước thực hiện</strong> trong URD.</p>
+      </div>
+
+      <div class="urd-block">
+        <div class="urd-block-label">a) Workflow</div>
+        <div class="field-group">
+          <label>Có Workflow không?</label>
+          <div class="radio-group">
+            <label class="radio-label"><input type="radio" name="has-workflow" value="na" checked onchange="toggleWorkflow(this)"> N/A — không có luồng phức tạp</label>
+            <label class="radio-label"><input type="radio" name="has-workflow" value="yes" onchange="toggleWorkflow(this)"> Có — mô tả luồng bên dưới</label>
+          </div>
+        </div>
+        <div id="workflow-input" style="display:none">
+          <div class="field-group">
+            <label>Mô tả Workflow</label>
+            <div class="hint">Link Figma, mô tả luồng, hoặc các bước quyết định</div>
+            <textarea id="workflow" rows="4" placeholder="VD: Sale tạo yêu cầu → Manager duyệt → Hệ thống sinh HĐ → Sale ký → Khách hàng ký&#10;Hoặc: Link Figma: https://figma.com/..."></textarea>
+          </div>
+        </div>
+      </div>
+
+      <div class="urd-block" style="margin-top:1rem">
+        <div class="urd-block-label">b) Các bước thực hiện</div>
+        <div class="field-group">
+          <label>Có mô tả các bước không?</label>
+          <div class="radio-group">
+            <label class="radio-label"><input type="radio" name="has-steps" value="na" checked onchange="toggleSteps(this)"> N/A — không cần mô tả bước</label>
+            <label class="radio-label"><input type="radio" name="has-steps" value="yes" onchange="toggleSteps(this)"> Có — liệt kê các bước</label>
+          </div>
+        </div>
+        <div id="steps-input" style="display:none">
+          <div class="field-group">
+            <label>Các bước người dùng thực hiện</label>
+            <div class="hint">Mỗi dòng = một bước. Đánh số rõ ràng.</div>
+            <textarea id="steps" rows="6" placeholder="Bước 1: Người dùng truy cập màn hình Danh sách khách hàng&#10;Bước 2: Nhập từ khoá tìm kiếm hoặc chọn bộ lọc&#10;Bước 3: Nhấn Tìm kiếm&#10;Bước 4: Hệ thống hiển thị danh sách kết quả&#10;Bước 5: Người dùng click vào dòng để xem chi tiết"></textarea>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ STEP 3: Business Rules ═══ -->
+    <div class="step" id="s3">
+      <div class="step-head">
+        <div class="eyebrow">Bước 3 / 6 — Business Rules</div>
+        <h1>Business rules</h1>
+        <p class="sub">Tương ứng section <strong>c) Business rules</strong> trong URD. Mỗi rule có mã BR-XX.</p>
+      </div>
+      <div class="callout">
+        VD: <br>
+        BR-01: Mặc định sắp xếp theo thời gian tạo mới nhất lên đầu<br>
+        BR-02: Sale chỉ xem được HĐ của mình. Sale Manager xem theo phân quyền đơn vị. Các role còn lại xem toàn bộ.
+      </div>
+      <div class="urd-block">
+        <div class="urd-block-label">c) Business rules</div>
+        <div class="dyn-list" id="br-list">
+          <div class="dyn-row"><span class="dyn-idx">BR-01</span><input type="text" placeholder="Mô tả rule..."><button class="del-btn" onclick="delRow(this)">×</button></div>
+          <div class="dyn-row"><span class="dyn-idx">BR-02</span><input type="text" placeholder="Mô tả rule..."><button class="del-btn" onclick="delRow(this)">×</button></div>
+          <div class="dyn-row"><span class="dyn-idx">BR-03</span><input type="text" placeholder="Mô tả rule..."><button class="del-btn" onclick="delRow(this)">×</button></div>
+        </div>
+        <button class="add-link" onclick="addRow('br-list','br','Mô tả rule...')">+ Thêm Business Rule</button>
+      </div>
+    </div>
+
+    <!-- ═══ STEP 4: Wireframe / UI Fields ═══ -->
+    <div class="step" id="s4">
+      <div class="step-head">
+        <div class="eyebrow">Bước 4 / 6 — Wireframe & UI</div>
+        <h1>Mô tả màn hình & các trường</h1>
+        <p class="sub">Tương ứng section <strong>d) Wireframe</strong> trong URD — bảng mô tả từng trường trên giao diện.</p>
+      </div>
+
+      <div class="urd-block">
+        <div class="urd-block-label">d) Wireframe</div>
+        <div class="field-group">
+          <label>Link Figma / mockup <span class="opt">tuỳ chọn</span></label>
+          <input type="text" id="figma" placeholder="https://figma.com/...">
+        </div>
+        <div class="field-group" style="margin-top:1rem">
+          <label>Danh sách trường trên màn hình</label>
+          <div class="hint">Mỗi trường: tên hiển thị, bắt buộc không, mô tả hành vi / data</div>
+          <div class="field-table-header">
+            <span style="flex:2">Tên trường</span>
+            <span style="flex:0.7;text-align:center">Bắt buộc</span>
+            <span style="flex:4">Mô tả / hành vi</span>
+            <span style="width:32px"></span>
+          </div>
+          <div class="dyn-list" id="field-list">
+            <div class="dyn-row field-row-urd">
+              <input type="text" placeholder="VD: Từ khoá tìm kiếm" style="flex:2">
+              <select style="flex:0.7">
+                <option>N/A</option><option>Y</option><option>N</option>
+              </select>
+              <input type="text" placeholder="Placeholder: Nhập từ khoá. Tìm theo Mã KH, CMND/CCCD/MST (không phân biệt hoa thường)" style="flex:4">
+              <button class="del-btn" onclick="delRow(this)">×</button>
+            </div>
+            <div class="dyn-row field-row-urd">
+              <input type="text" placeholder="VD: Loại khách hàng" style="flex:2">
+              <select style="flex:0.7">
+                <option>N/A</option><option>Y</option><option>N</option>
+              </select>
+              <input type="text" placeholder="Select box: Cá nhân / Tổ chức. Mặc định hiển thị tất cả." style="flex:4">
+              <button class="del-btn" onclick="delRow(this)">×</button>
+            </div>
+          </div>
+          <button class="add-link" onclick="addFieldRow()">+ Thêm trường</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ STEP 5: Phân quyền ═══ -->
+    <div class="step" id="s5">
+      <div class="step-head">
+        <div class="eyebrow">Bước 5 / 6 — Phân quyền</div>
+        <h1>Ma trận quyền cho tính năng này</h1>
+        <p class="sub">Ai được xem / thao tác / bị giới hạn với tính năng này?</p>
+      </div>
+      <div class="field-group">
+        <label>Role có liên quan</label>
+        <div class="chip-group" id="role-chips"></div>
+      </div>
+      <div class="field-group">
+        <label>Mô tả phân quyền chi tiết</label>
+        <div class="hint">
+          Dùng ký hiệu của URD: X = full access · X* = giới hạn theo phân quyền · V = view only · — = không có quyền
+        </div>
+        <div class="dyn-list" id="perm-list">
+          <div class="dyn-row perm-row">
+            <input type="text" placeholder="Role — VD: FTI-SAL SALESMAN" style="flex:2">
+            <select style="flex:0.8"><option>X</option><option>X*</option><option>V</option><option>—</option></select>
+            <input type="text" placeholder="Ghi chú — VD: Chỉ xem HĐ của mình" style="flex:3">
+            <button class="del-btn" onclick="delRow(this)">×</button>
+          </div>
+          <div class="dyn-row perm-row">
+            <input type="text" placeholder="Role — VD: FTI-SAL SALE MANAGER" style="flex:2">
+            <select style="flex:0.8"><option>X</option><option>X*</option><option>V</option><option>—</option></select>
+            <input type="text" placeholder="Ghi chú — VD: Xem theo phân quyền đơn vị" style="flex:3">
+            <button class="del-btn" onclick="delRow(this)">×</button>
+          </div>
+        </div>
+        <button class="add-link" onclick="addPermRow()">+ Thêm role</button>
+      </div>
+    </div>
+
+    <!-- ═══ STEP 6: Output ═══ -->
+    <div class="step" id="s6">
+      <div class="step-head">
+        <div class="eyebrow">Bước 6 / 6 — Hoàn tất</div>
+        <h1>Ghi chú & xuất tài liệu</h1>
+        <p class="sub">Thêm ghi chú cuối, sau đó tải file URD spec.</p>
+      </div>
+
+      <div class="field-group">
+        <label>Ghi chú thêm <span class="opt">tuỳ chọn</span></label>
+        <textarea id="extra-note" rows="3" placeholder="VD: Cần xong trước 30/06. Tích hợp ERP. Dữ liệu có thể lên 100k bản ghi..."></textarea>
+      </div>
+
+      <div class="summary-box" id="summary-box"></div>
+
+      <div class="output-box">
+        <div class="output-title">Xuất tài liệu</div>
+        <div class="output-actions">
+          <button class="btn-primary" onclick="doDownload()">
+            <svg width="15" height="15" viewBox="0 0 16 16" fill="none"><path d="M8 2v8M5 7l3 3 3-3M2 12h12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Tải file URD .md về máy
+          </button>
+          <button class="btn-secondary" onclick="doCopy()">
+            <svg width="15" height="15" viewBox="0 0 16 16" fill="none"><rect x="5" y="5" width="8" height="8" rx="1.5" stroke="currentColor" stroke-width="1.5"/><path d="M3 11V3h8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+            <span id="copy-label">Copy nội dung</span>
+          </button>
+        </div>
+        <div class="claude-tip">
+          <svg width="13" height="13" viewBox="0 0 14 14" fill="none" style="flex-shrink:0;margin-top:2px"><circle cx="7" cy="7" r="6" stroke="currentColor" stroke-width="1.2"/><path d="M7 6v4M7 4.5v.5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
+          File .md theo chuẩn URD — Claude Code đọc vào generate code đúng convention. Dùng: <code>claude "đọc spec và sinh code theo CLAUDE.md" --file FTICM-123.md</code>
+        </div>
+      </div>
+    </div>
+
+    <!-- Nav -->
+    <div class="nav-bar">
+      <button class="nav-btn back" id="btn-back" onclick="navigate(-1)">← Quay lại</button>
+      <button class="nav-btn next" id="btn-next" onclick="navigate(1)">Tiếp theo →</button>
+    </div>
+
+  </div>
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>
